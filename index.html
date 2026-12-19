@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#eef1f6);--mute:light-dark(#545b68,#9aa3b2);--soft:light-dark(#f1f4fb,#161b24);--line:light-dark(#e1e6f0,#252c38);--b:#0a5cff;--bt:light-dark(#0a5cff,#5c93ff);--am:#ffb400;--gr:#00a05a;--rd:#e6261f}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#eef1f6);--mute:light-dark(#545b68,#9aa3b2);--soft:light-dark(#f1f4fb,#161b24);--line:light-dark(#e1e6f0,#252c38);--b:#0a5cff;--bt:light-dark(#0a5cff,#5c93ff);--am:#ffb400;--gr:#00a05a;--rd:#e6261f;--rack:light-dark(#0e1116,#1c2230)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -41,12 +41,10 @@ nav a.l:hover{color:var(--bt)}
 .btn.p{background:var(--b);color:#fff}
 .btn.s{background:none;color:var(--bt);border-color:var(--line)}
 .art{width:100%;height:auto;display:block}
-.art .rail path{fill:none;stroke:var(--b);stroke-width:7;stroke-linecap:round}
-.art .lbl{font:700 16px Figtree,sans-serif;fill:var(--ink)}
-.art .sub{font:500 13px Figtree,sans-serif;fill:var(--mute)}
-.art .pill{font:800 17px Figtree,sans-serif;fill:#0e1116}
-.art .stn{fill:var(--bg);stroke:var(--b);stroke-width:7}
-.art .dot{fill:var(--bt)}
+.art .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.art .wire{stroke:var(--b);stroke-width:2;opacity:.35}
+.art .lbl{font:700 15px Figtree,sans-serif;fill:#fff}
+.art .cap{font:500 14px Figtree,sans-serif;fill:var(--mute)}
 
 
 .line{position:relative;display:grid;gap:34px;padding-left:44px}
@@ -100,7 +98,7 @@ nav a.l:hover{color:var(--bt)}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:calc(1240px + 10vw);margin:0 auto}
 
 @media(max-width:860px){.hero .in,.card.big{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav .in{flex-wrap:nowrap;gap:12px}nav .me{white-space:nowrap;font-size:16px}.art .sub{font-size:19px}.art .lbl{font-size:21px}.art .pill{font-size:19px}nav a.l:not([href="#contact"]){display:none}}
+@media(max-width:600px){nav .in{flex-wrap:nowrap;gap:12px}nav .me{white-space:nowrap;font-size:16px}nav a.l:not([href="#contact"]){display:none}}
 </style>
 </head>
 <body>
@@ -119,13 +117,16 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
     <p class="lead" data-t="lead">I'm Dũng, a game server engineer freelancing since 2021. I design and build game servers, from TCP gateways to microservices, for games with thousands of players online. I also make tools for game developers and streamers.</p>
     <div class="cta"><a class="btn p" href="#contact" data-t="c1">Work with me</a><a class="btn s" href="#work" data-t="c2">See projects</a></div>
   </div>
-  <svg class="art" viewBox="0 0 520 440" role="img" id="art" aria-label="Players connect to a TCP gateway, which routes them to login, player, map and chat services backed by MySQL">
-    <rect x="16" y="24" width="214" height="44" rx="22" fill="var(--am)"/>
-    <text x="123" y="52" text-anchor="middle" class="pill" data-t="online">Peak 10,000 online</text>
-    <text x="20" y="122" class="lbl" data-t="pl">Players</text>
-    <g id="grid"></g>
-    <g class="rail"><path d="M104 220H200"/><path id="br"/><path id="mg"/></g>
-    <g id="st"></g>
+  <svg class="art" viewBox="0 0 520 460" role="img" aria-label="A game server connected to many players" id="art">
+    <circle class="ring" cx="260" cy="230" r="110"/><circle class="ring" cx="260" cy="230" r="170"/><circle class="ring" cx="260" cy="230" r="225"/>
+    <g id="wires"></g><g id="dots"></g>
+    <ellipse cx="260" cy="322" rx="78" ry="10" fill="var(--ink)" opacity=".12"/>
+    <rect x="196" y="140" width="128" height="178" rx="14" fill="var(--rack)"/>
+    <rect x="196" y="140" width="128" height="178" rx="14" fill="none" stroke="#fff" stroke-opacity=".12"/>
+    <g id="units"></g>
+    <rect x="188" y="40" width="144" height="44" rx="22" fill="var(--am)"/>
+    <text x="260" y="68" text-anchor="middle" class="lbl" fill="#0e1116" style="fill:#0e1116" data-t="online">10,000 online</text>
+    <line x1="260" y1="84" x2="260" y2="140" stroke="var(--am)" stroke-width="3" stroke-dasharray="4 5"/>
   </svg>
 </div></header>
 
@@ -171,7 +172,7 @@ const T={
  en:{nExp:"Experience",nWork:"Projects",nStack:"Stack",nCon:"Contact",
   h1:"Game Server Engineer",
   lead:"I'm Dũng, a game server engineer freelancing since 2021. I design and build game servers, from TCP gateways to microservices, for games with thousands of players online. I also make tools for game developers and streamers.",
-  c1:"Work with me",c2:"See projects",online:"Peak 10,000 online",pl:"Players",
+  c1:"Work with me",c2:"See projects",online:"10,000 online",
   e1t:"2021 – now",e1h:"Game Server Engineer · Online MMORPG · Freelance",e1p:"Designed and built the server for an online MMORPG serving 10,000 concurrent players. Helped run the player community.",e0h:"Game Developer · Game company",e0p:"Built the client, server, gateway and internal tools for a 2D MMORPG.",tools:"Tools",edH:"Education",edDeg:"Engineer's degree in Information Technology",edMaj:"Major in software design",edSch:"East Asia University of Technology (EAUT)",e3h:"Own game server projects",e3p:"Designed a microservice game server for a Unity game, worked in a team remaking a J2ME game, upgraded old Java game servers to modern tooling, and shared open-source game tools on GitHub.",cm:"Community management",
   
   stH:"What I work with",also:"Also built",coH:"Let's build something together",coP:"Email me if you need a game server or have questions about my projects.",
@@ -179,7 +180,7 @@ const T={
  vi:{nExp:"Kinh nghiệm",nWork:"Dự án",nStack:"Công nghệ",nCon:"Liên hệ",
   h1:"Kỹ sư server game",
   lead:"Mình là Dũng, kỹ sư server game, làm freelance từ 2021. Mình thiết kế và xây dựng server game, từ gateway TCP tới microservice, cho các game có hàng ngàn người chơi online. Ngoài ra, mình làm công cụ cho người làm game và người livestream.",
-  c1:"Làm việc cùng mình",c2:"Xem dự án",online:"Cao nhất 10.000 online",pl:"Người chơi",
+  c1:"Làm việc cùng mình",c2:"Xem dự án",online:"10.000 online",
   e1t:"2021 – nay",e1h:"Kỹ sư server game · Game MMORPG online · Freelance",e1p:"Thiết kế và xây dựng server cho một game MMORPG online phục vụ 10.000 người chơi cùng lúc. Tham gia quản trị cộng đồng người chơi.",e0h:"Lập trình viên game · Công ty game",e0p:"Xây dựng client, server, gateway và công cụ nội bộ cho một game MMORPG 2D.",tools:"Công cụ",edH:"Học vấn",edDeg:"Kỹ sư Công nghệ thông tin",edMaj:"Chuyên ngành thiết kế phần mềm",edSch:"Trường Đại học Công nghệ Đông Á (EAUT)",e3h:"Dự án server game cá nhân",e3p:"Thiết kế server game kiến trúc microservice cho một game Unity, làm cùng nhóm để làm lại một game J2ME, nâng cấp các server game Java cũ lên công cụ hiện đại, và chia sẻ các công cụ game mã nguồn mở trên GitHub.",cm:"Quản trị cộng đồng",
   
   stH:"Công nghệ mình dùng",also:"Cũng đã làm",coH:"Cùng làm gì đó hay ho nhé",coP:"Gửi email cho mình nếu bạn cần làm server game hoặc muốn hỏi về các dự án.",
@@ -219,15 +220,15 @@ const chips=a=>'<div class="chips">'+a.map(x=>`<span>${x}</span>`).join('')+'</d
 const $=id=>document.getElementById(id);
 const yr=p=>p.years?`<small class="yr">${p.years}</small>`:'';
 
-// architecture drawing: player connections -> gateway -> services -> MySQL
-let g='';for(let r=0;r<10;r++)for(let c=0;c<5;c++){const o=[.95,.55,.8,.35,.7][(r*3+c)%5];g+=`<rect class="dot" x="${20+c*16}" y="${142+r*16}" width="10" height="10" rx="2" opacity="${o}"/>`}
-$('grid').innerHTML=g;
-const SV=[['Login',88],['Player',176],['Map',264],['Chat',352]];
-$('br').setAttribute('d',SV.map(([,y])=>`M200 220C262 220 268 ${y} 330 ${y}`).join(''));
-$('mg').setAttribute('d',SV.map(([,y])=>`M330 ${y}C392 ${y} 408 220 470 220`).join(''));
-$('st').innerHTML=`<circle class="stn" cx="200" cy="220" r="17"/><text x="200" y="266" text-anchor="middle" class="lbl">TCP gateway</text>`+
- SV.map(([n,y])=>`<circle class="stn" cx="330" cy="${y}" r="13"/><text x="330" y="${y-24}" text-anchor="middle" class="sub">${n}</text>`).join('')+
- `<circle class="stn" cx="470" cy="220" r="17"/><text x="470" y="266" text-anchor="middle" class="lbl">MySQL</text>`;
+// illustration: rack units, players on rings, wires to the rack
+const NS='http://www.w3.org/2000/svg',cols=['#0a5cff','#e6261f','#ffb400','#00a05a'];
+let u='';for(let i=0;i<5;i++){const y=156+i*32;u+=`<rect x="210" y="${y}" width="100" height="22" rx="5" fill="#fff" fill-opacity=".07"/><circle cx="224" cy="${y+11}" r="4" fill="${i%2?'#00a05a':'#5c93ff'}"/><rect x="238" y="${y+8}" width="56" height="6" rx="3" fill="#fff" fill-opacity=".18"/>`}
+$('units').innerHTML=u;
+let w='',d='';[[110,7,.3],[170,11,.1],[225,15,.55]].forEach(([r,n,o],k)=>{for(let i=0;i<n;i++){const a=o+i*2*Math.PI/n,x=260+r*Math.cos(a),y=230+r*Math.sin(a)*.92,c=cols[(i+k)%4];
+ if(y<30||y>440||(y<110&&Math.abs(x-260)<100))continue;
+ if(i%2==0)w+=`<line class="wire" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="260" y2="230"/>`;
+ d+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="13" fill="${c}"/><circle cy="-3" r="4.5" fill="#fff"/><path d="M-7 7a7 6 0 0 1 14 0" fill="#fff"/></g>`}});
+$('wires').innerHTML=w;$('dots').innerHTML=d;
 
 let L='en';
 function render(){
