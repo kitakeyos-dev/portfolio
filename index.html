@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#eef1f6);--mute:light-dark(#545b68,#9aa3b2);--soft:light-dark(#f1f4fb,#161b24);--line:light-dark(#e1e6f0,#252c38);--b:#0a5cff;--bt:light-dark(#0a5cff,#5c93ff);--am:#ffb400;--gr:#00a05a;--rd:#e6261f;--rack:light-dark(#0e1116,#1c2230)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#eef1f6);--mute:light-dark(#545b68,#9aa3b2);--soft:light-dark(#f1f4fb,#161b24);--line:light-dark(#e1e6f0,#252c38);--b:#0a5cff;--bt:light-dark(#0a5cff,#5c93ff);--am:#ffb400;--gr:#00a05a;--rd:#e6261f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -19,7 +19,8 @@ h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:32px}
 h3{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
 p{margin:0 0 14px;max-width:62ch}
 a{color:var(--bt)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--am);outline-offset:3px;border-radius:6px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--bt);outline-offset:3px;border-radius:6px}
+.contact a:focus-visible,.contact button:focus-visible{outline-color:#fff}
 .band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
 
@@ -40,15 +41,13 @@ nav a.l:hover{color:var(--bt)}
 .btn.p{background:var(--b);color:#fff}
 .btn.s{background:none;color:var(--bt);border-color:var(--line)}
 .art{width:100%;height:auto;display:block}
-.art .ring{fill:none;stroke:var(--line);stroke-width:1.5}
-.art .wire{stroke:var(--b);stroke-width:2;opacity:.35}
-.art .lbl{font:700 15px Figtree,sans-serif;fill:#fff}
-.art .cap{font:500 14px Figtree,sans-serif;fill:var(--mute)}
+.art .rail path{fill:none;stroke:var(--b);stroke-width:7;stroke-linecap:round}
+.art .lbl{font:700 16px Figtree,sans-serif;fill:var(--ink)}
+.art .sub{font:500 13px Figtree,sans-serif;fill:var(--mute)}
+.art .pill{font:800 17px Figtree,sans-serif;fill:#0e1116}
+.art .stn{fill:var(--bg);stroke:var(--b);stroke-width:7}
+.art .dot{fill:var(--bt)}
 
-.facts{background:var(--b);color:#fff}
-.facts .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
-.facts b{display:block;font-size:clamp(40px,5.4vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
-.facts span{display:block;margin-top:10px;opacity:.9;max-width:28ch}
 
 .line{position:relative;display:grid;gap:34px;padding-left:44px}
 .line::before{content:"";position:absolute;left:13px;top:10px;bottom:10px;width:6px;border-radius:6px;background:var(--b)}
@@ -61,6 +60,11 @@ nav a.l:hover{color:var(--bt)}
 .chips span{font-size:14px;font-weight:500;padding:4px 12px;border-radius:99px;background:var(--soft)}
 
 .soft{background:var(--soft)}
+.alsoh{margin:44px 0 12px;font-size:18px}
+.also{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
+.also li{padding:12px 0;border-top:1px solid var(--line)}
+.also a,.also b{font-weight:700;text-decoration:none}
+.also span{color:var(--mute)}
 .edh{margin-top:clamp(48px,6vw,80px)}
 .edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .edu p{color:var(--mute);margin:6px 0 0}
@@ -96,7 +100,7 @@ nav a.l:hover{color:var(--bt)}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:calc(1240px + 10vw);margin:0 auto}
 
 @media(max-width:860px){.hero .in,.card.big{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.facts .in{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+@media(max-width:600px){nav .in{flex-wrap:nowrap;gap:12px}nav .me{white-space:nowrap;font-size:16px}.art .sub{font-size:19px}.art .lbl{font-size:21px}.art .pill{font-size:19px}nav a.l:not([href="#contact"]){display:none}}
 </style>
 </head>
 <body>
@@ -106,7 +110,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
   <a class="l" href="#work" data-t="nWork">Projects</a>
   <a class="l" href="#stack" data-t="nStack">Stack</a>
   <a class="l" href="#contact" data-t="nCon">Contact</a>
-  <div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true">EN</button><button id="vi" aria-pressed="false">VI</button></div>
+  <div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true" aria-label="English" lang="en">EN</button><button id="vi" aria-pressed="false" aria-label="Tiếng Việt" lang="vi">VI</button></div>
 </div></nav>
 
 <header class="band hero" id="top"><div class="in">
@@ -115,24 +119,16 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
     <p class="lead" data-t="lead">I'm Dũng, a game server engineer freelancing since 2021. I design and build game servers, from TCP gateways to microservices, for games with thousands of players online. I also make tools for game developers and streamers.</p>
     <div class="cta"><a class="btn p" href="#contact" data-t="c1">Work with me</a><a class="btn s" href="#work" data-t="c2">See projects</a></div>
   </div>
-  <svg class="art" viewBox="0 0 520 460" role="img" aria-label="A game server connected to many players" id="art">
-    <circle class="ring" cx="260" cy="230" r="110"/><circle class="ring" cx="260" cy="230" r="170"/><circle class="ring" cx="260" cy="230" r="225"/>
-    <g id="wires"></g><g id="dots"></g>
-    <ellipse cx="260" cy="322" rx="78" ry="10" fill="var(--ink)" opacity=".12"/>
-    <rect x="196" y="140" width="128" height="178" rx="14" fill="var(--rack)"/>
-    <rect x="196" y="140" width="128" height="178" rx="14" fill="none" stroke="#fff" stroke-opacity=".12"/>
-    <g id="units"></g>
-    <rect x="188" y="40" width="144" height="44" rx="22" fill="var(--am)"/>
-    <text x="260" y="68" text-anchor="middle" class="lbl" fill="#0e1116" style="fill:#0e1116" data-t="online">10,000 online</text>
-    <line x1="260" y1="84" x2="260" y2="140" stroke="var(--am)" stroke-width="3" stroke-dasharray="4 5"/>
+  <svg class="art" viewBox="0 0 520 440" role="img" id="art" aria-label="Players connect to a TCP gateway, which routes them to login, player, map and chat services backed by MySQL">
+    <rect x="16" y="24" width="214" height="44" rx="22" fill="var(--am)"/>
+    <text x="123" y="52" text-anchor="middle" class="pill" data-t="online">Peak 10,000 online</text>
+    <text x="20" y="122" class="lbl" data-t="pl">Players</text>
+    <g id="grid"></g>
+    <g class="rail"><path d="M104 220H200"/><path id="br"/><path id="mg"/></g>
+    <g id="st"></g>
   </svg>
 </div></header>
 
-<section class="band facts" aria-label="Summary"><div class="in">
-  <div><b>10k</b><span data-t="f1">players online at the same time on one server project I worked on</span></div>
-  <div><b>2021</b><span data-t="f2">freelancing on game servers since</span></div>
-  <div><b>9</b><span data-t="f3">public repositories on GitHub, from Rust to Android</span></div>
-</div></section>
 
 <section class="band" id="experience"><div class="in">
   <h2 data-t="nExp">Experience</h2>
@@ -151,6 +147,8 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 <section class="band soft" id="work"><div class="in">
   <h2 data-t="nWork">Projects</h2>
   <div class="proj" id="proj"></div>
+  <h3 class="alsoh" data-t="also">Also built</h3>
+  <ul class="also" id="also"></ul>
 </div></section>
 
 <section class="band" id="stack"><div class="in">
@@ -165,7 +163,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
   <div class="cta"><button class="btn" id="copy" data-t="copy">Copy email</button><a class="btn s" href="mailto:kitakeyos@gmail.com" data-t="send">Send email</a><a class="btn s" href="https://github.com/kitakeyos-dev">GitHub</a></div>
 </div></section>
 
-<footer><span>© 2026 Hoàng Hữu Dũng</span><span data-t="foot">Projects come from my public GitHub repositories.</span></footer>
+<footer><span>© 2026 Hoàng Hữu Dũng</span><span>portfolio.ovyn.vn</span></footer>
 
 <script>
 {
@@ -173,44 +171,43 @@ const T={
  en:{nExp:"Experience",nWork:"Projects",nStack:"Stack",nCon:"Contact",
   h1:"Game Server Engineer",
   lead:"I'm Dũng, a game server engineer freelancing since 2021. I design and build game servers, from TCP gateways to microservices, for games with thousands of players online. I also make tools for game developers and streamers.",
-  c1:"Work with me",c2:"See projects",online:"10,000 online",
-  f1:"players online at the same time on one server project I worked on",f2:"freelancing on game servers since",f3:"public repositories on GitHub, from Rust to Android",
+  c1:"Work with me",c2:"See projects",online:"Peak 10,000 online",pl:"Players",
   e1t:"2021 – now",e1h:"Game Server Engineer · Online MMORPG · Freelance",e1p:"Designed and built the server for an online MMORPG serving 10,000 concurrent players. Helped run the player community.",e0h:"Game Developer · Game company",e0p:"Built the client, server, gateway and internal tools for a 2D MMORPG.",tools:"Tools",edH:"Education",edDeg:"Engineer's degree in Information Technology",edMaj:"Major in software design",edSch:"East Asia University of Technology (EAUT)",e3h:"Own game server projects",e3p:"Designed a microservice game server for a Unity game, worked in a team remaking a J2ME game, upgraded old Java game servers to modern tooling, and shared open-source game tools on GitHub.",cm:"Community management",
   
-  stH:"What I work with",coH:"Let's build something together",coP:"Email me if you need a game server or have questions about my projects.",
-  copy:"Copy email",copied:"Copied",copyFail:"Select and copy it by hand",send:"Send email",foot:"Projects come from my public GitHub repositories.",repo:"View repo →"},
+  stH:"What I work with",also:"Also built",coH:"Let's build something together",coP:"Email me if you need a game server or have questions about my projects.",
+  copy:"Copy email",copied:"Copied",copyFail:"Select and copy it by hand",send:"Send email",repo:"View repo →"},
  vi:{nExp:"Kinh nghiệm",nWork:"Dự án",nStack:"Công nghệ",nCon:"Liên hệ",
   h1:"Kỹ sư server game",
   lead:"Mình là Dũng, kỹ sư server game, làm freelance từ 2021. Mình thiết kế và xây dựng server game, từ gateway TCP tới microservice, cho các game có hàng ngàn người chơi online. Ngoài ra, mình làm công cụ cho người làm game và người livestream.",
-  c1:"Làm việc cùng mình",c2:"Xem dự án",online:"10.000 online",
-  f1:"người chơi online cùng lúc trên một dự án server mình tham gia",f2:"năm bắt đầu làm freelance mảng server game",f3:"repo công khai trên GitHub, từ Rust tới Android",
+  c1:"Làm việc cùng mình",c2:"Xem dự án",online:"Cao nhất 10.000 online",pl:"Người chơi",
   e1t:"2021 – nay",e1h:"Kỹ sư server game · Game MMORPG online · Freelance",e1p:"Thiết kế và xây dựng server cho một game MMORPG online phục vụ 10.000 người chơi cùng lúc. Tham gia quản trị cộng đồng người chơi.",e0h:"Lập trình viên game · Công ty game",e0p:"Xây dựng client, server, gateway và công cụ nội bộ cho một game MMORPG 2D.",tools:"Công cụ",edH:"Học vấn",edDeg:"Kỹ sư Công nghệ thông tin",edMaj:"Chuyên ngành thiết kế phần mềm",edSch:"Trường Đại học Công nghệ Đông Á (EAUT)",e3h:"Dự án server game cá nhân",e3p:"Thiết kế server game kiến trúc microservice cho một game Unity, làm cùng nhóm để làm lại một game J2ME, nâng cấp các server game Java cũ lên công cụ hiện đại, và chia sẻ các công cụ game mã nguồn mở trên GitHub.",cm:"Quản trị cộng đồng",
   
-  stH:"Công nghệ mình dùng",coH:"Cùng làm gì đó hay ho nhé",coP:"Gửi email cho mình nếu bạn cần làm server game hoặc muốn hỏi về các dự án.",
-  copy:"Sao chép email",copied:"Đã sao chép",copyFail:"Hãy chọn và sao chép thủ công",send:"Gửi email",foot:"Các dự án lấy từ repo công khai trên GitHub của mình.",repo:"Xem repo →"}
+  stH:"Công nghệ mình dùng",also:"Cũng đã làm",coH:"Cùng làm gì đó hay ho nhé",coP:"Gửi email cho mình nếu bạn cần làm server game hoặc muốn hỏi về các dự án.",
+  copy:"Sao chép email",copied:"Đã sao chép",copyFail:"Hãy chọn và sao chép thủ công",send:"Gửi email",repo:"Xem repo →"}
 };
 const G='https://github.com/kitakeyos-dev/';
 const P=[
- {big:1,t:{en:"Microservice game server",vi:"Server game kiến trúc microservice"},
+ {t:{en:"Microservice game server",vi:"Server game kiến trúc microservice"},
   d:{en:"My own server design for a game with a Unity client. A TCP gateway takes player connections, then separate services handle login, player data, maps and chat. They talk over a private length-prefixed RPC protocol, with accounts and game data in MySQL.",
      vi:"Server do mình tự thiết kế cho một game có client Unity. Gateway TCP nhận kết nối người chơi, sau đó các dịch vụ riêng lo đăng nhập, dữ liệu người chơi, bản đồ và chat. Các dịch vụ nói chuyện với nhau qua giao thức RPC riêng, tài khoản và dữ liệu game nằm trong MySQL."},
-  tags:["Java 17","Netty","MySQL","Docker","Unity"],years:"2022 – 2026",
-  metro:[["Unity client",{en:"players",vi:"người chơi"}],["Gateway",{en:"TCP",vi:"TCP"}],["Services",{en:"login, map, chat",vi:"login, map, chat"}],["MySQL",{en:"data",vi:"dữ liệu"}]]},
+  tags:["Java 17","Netty","MySQL","Docker","Unity"],years:"2022 – 2026"},
+ {t:{en:"Legacy game server upgrade",vi:"Nâng cấp server game cũ"},d:{en:"Moved a 2014-era Java game server from Ant, Java 1.5 and CVS to Gradle, Java 11 and git, with a Docker Compose setup that runs the full login chain.",vi:"Chuyển một server game Java từ khoảng 2014 (Ant, Java 1.5, CVS) sang Gradle, Java 11 và git, kèm Docker Compose chạy trọn chuỗi đăng nhập."},tags:["Java 11","Gradle","Docker","MINA","Hibernate"]},
+ {t:{en:"Game remake team",vi:"Nhóm làm lại game J2ME"},d:{en:"Remade a J2ME pet game together with other developers. I made the most commits on the team.",vi:"Cùng các lập trình viên khác làm lại một game nuôi thú J2ME. Mình là người có nhiều commit nhất nhóm."},tags:["Java","Team"],years:"2023 – 2024"},
  {big:1,t:{en:"TikTok LIVE toolkit",vi:"Bộ công cụ TikTok LIVE"},
   d:{en:"Four projects that work together: a Rust library that listens to LIVE events (chat, gifts, likes, battles); TikTokStreamSuite, a JavaFX app with gift leaderboards, live chat, text-to-speech comments and a word filter; TikDesk, Windows widgets with a countdown timer that gifts add or remove time from; and an AI studio for Windows 11 written in C# .NET 9. Paste a widget link into TikTok LIVE Studio or OBS and it runs.",
      vi:"Bốn dự án đi cùng nhau: thư viện Rust nghe sự kiện LIVE (chat, quà, tim, battle); TikTokStreamSuite, ứng dụng JavaFX có bảng xếp hạng quà, khung chat, đọc bình luận bằng giọng nói và lọc từ cấm; TikDesk, bộ widget Windows có đồng hồ đếm ngược cộng trừ giờ theo quà; và một studio AI cho Windows 11 viết bằng C# .NET 9. Dán link widget vào TikTok LIVE Studio hoặc OBS là chạy."},
   tags:["Rust","Java","JavaFX","C# .NET","TTS","OBS"],links:["tiktok-live","TikTokStreamSuite","TikDesk"],
-  metro:[["tiktok-live",{en:"events, Rust",vi:"sự kiện, Rust"}],["StreamSuite · TikDesk",{en:"desktop apps",vi:"ứng dụng"}],["OBS · LIVE Studio",{en:"on stream",vi:"lên sóng"}]]},
- {t:{en:"Legacy game server upgrade",vi:"Nâng cấp server game cũ"},d:{en:"Moved a 2014-era Java game server from Ant, Java 1.5 and CVS to Gradle, Java 11 and git, with a Docker Compose setup that runs the full login chain.",vi:"Chuyển một server game Java từ khoảng 2014 (Ant, Java 1.5, CVS) sang Gradle, Java 11 và git, kèm Docker Compose chạy trọn chuỗi đăng nhập."},tags:["Java 11","Gradle","Docker","MINA","Hibernate"]},
- {t:{en:"Game remake team",vi:"Nhóm làm lại game J2ME"},d:{en:"Remade a J2ME pet game together with other developers. I made the most commits on the team.",vi:"Cùng các lập trình viên khác làm lại một game nuôi thú J2ME. Mình là người có nhiều commit nhất nhóm."},tags:["Java","Team"],years:"2023 – 2024"},
- {t:{en:"J2ME game client on desktop",vi:"Client game J2ME chạy trên máy tính"},d:{en:"Rebuilt a J2ME MMORPG client with Gradle and wrote native desktop graphics, sound and input on AWT and Java Sound.",vi:"Dựng lại client MMORPG J2ME bằng Gradle, tự viết phần hình ảnh, âm thanh và điều khiển cho máy tính trên nền AWT và Java Sound."},tags:["Java","Gradle","AWT","J2ME"]},
- {t:{en:"plugin4j",vi:"plugin4j"},d:{en:"A plugin system for Java apps with hot reload, dependency resolution and extension points.",vi:"Hệ thống plugin cho ứng dụng Java: nạp lại nóng, tự giải quyết phụ thuộc, có extension point."},tags:["Java","Classloader"],r:"plugin4j"},
- {t:{en:"Game art tools",vi:"Công cụ đồ họa game"},d:{en:"FrameStepper sets up frame-by-frame sprite animation per state and direction; SpriteSheetEditor edits sprite sheets; j2me-cloner makes x2, x3, x4 copies of J2ME apps.",vi:"FrameStepper cấu hình animation sprite theo trạng thái và hướng; SpriteSheetEditor sửa sprite sheet; j2me-cloner nhân bản ứng dụng J2ME x2, x3, x4."},tags:["Java","Desktop"]},
- {t:{en:"2D map editor",vi:"Trình sửa bản đồ 2D"},d:{en:"A web editor for 2D game maps: drag and drop tiles, place spawn points, export .map or JSON and generate minimaps.",vi:"Trình sửa bản đồ game 2D trên web: kéo thả tile, đặt điểm xuất phát, xuất file .map hoặc JSON, tạo minimap."},tags:["JavaScript","Canvas"],r:"army2mapeditor"},
- {t:{en:"J2ME MicroEmulator Launcher",vi:"J2ME MicroEmulator Launcher"},d:{en:"Run and manage many J2ME games at once. Each profile keeps its own save data, with bulk cloning, packet capture and input sync across windows.",vi:"Chạy và quản lý nhiều game J2ME cùng lúc. Mỗi profile có dữ liệu lưu riêng, nhân bản hàng loạt, chụp gói tin, đồng bộ thao tác giữa các cửa sổ."},tags:["Java","Swing","Bytecode"],r:"j2me-microemulator-launcher"},
- {t:{en:"JTDesktop",vi:"JTDesktop"},d:{en:"Converts a J2ME project into a Java Swing app that runs on a computer.",vi:"Chuyển dự án J2ME thành ứng dụng Java Swing chạy trên máy tính."},tags:["Java","Swing","J2ME"],r:"JTDesktop"},
- {t:{en:"R1 Manager",vi:"R1 Manager"},d:{en:"An Android app that extends the Phicomm R1 smart speaker: voice assistant with wake word, ZingMp3 music, 8 LED music effects and web-based device management.",vi:"Ứng dụng Android mở rộng loa Phicomm R1: trợ lý giọng nói có wake word, phát nhạc ZingMp3, 8 hiệu ứng LED theo nhạc, quản lý thiết bị qua web."},tags:["Android","C","Java","Opus","WebSocket"],r:"r1-manager"},
- {t:{en:"Online wedding cards",vi:"Thiệp cưới online"},d:{en:"A website for making wedding invitations that also exports an invite video and a photo slideshow to post on TikTok and Facebook Stories.",vi:"Website tạo thiệp cưới, xuất được video mời và slideshow ảnh cưới để đăng TikTok, Story Facebook."},tags:["Node.js","Docker","Video"]}
+  metro:[["tiktok-live",{en:"events, Rust",vi:"sự kiện, Rust"}],["StreamSuite · TikDesk",{en:"desktop apps",vi:"ứng dụng"}],["OBS · LIVE Studio",{en:"on stream",vi:"lên sóng"}]]}
+];
+const A=[
+ ["J2ME game client on desktop",null,{en:"J2ME MMORPG client rebuilt for desktop on AWT and Java Sound",vi:"client MMORPG J2ME dựng lại cho máy tính trên AWT và Java Sound"}],
+ ["J2ME MicroEmulator Launcher","j2me-microemulator-launcher",{en:"runs many J2ME games at once",vi:"chạy nhiều game J2ME cùng lúc"}],
+ ["plugin4j","plugin4j",{en:"Java plugin system with hot reload",vi:"hệ thống plugin Java có nạp lại nóng"}],
+ ["JTDesktop","JTDesktop",{en:"turns J2ME projects into Swing apps",vi:"chuyển dự án J2ME thành ứng dụng Swing"}],
+ ["2D map editor","army2mapeditor",{en:"web editor for tile maps",vi:"trình sửa bản đồ tile trên web"}],
+ ["FrameStepper, SpriteSheetEditor, j2me-cloner",null,{en:"sprite and J2ME tools",vi:"công cụ sprite và J2ME"}],
+ ["R1 Manager","r1-manager",{en:"Android app for the Phicomm R1 speaker",vi:"ứng dụng Android cho loa Phicomm R1"}],
+ ["Online wedding cards",null,{en:"invites with video export",vi:"thiệp mời xuất được video"}]
 ];
 const S=[
  [{en:"Game servers",vi:"Server game"},["Java","Netty","MySQL","TCP","Docker","Microservices"]],
@@ -222,15 +219,15 @@ const chips=a=>'<div class="chips">'+a.map(x=>`<span>${x}</span>`).join('')+'</d
 const $=id=>document.getElementById(id);
 const yr=p=>p.years?`<small class="yr">${p.years}</small>`:'';
 
-// illustration: rack units, players on rings, wires to the rack
-const NS='http://www.w3.org/2000/svg',cols=['#0a5cff','#e6261f','#ffb400','#00a05a'];
-let u='';for(let i=0;i<5;i++){const y=156+i*32;u+=`<rect x="210" y="${y}" width="100" height="22" rx="5" fill="#fff" fill-opacity=".07"/><circle cx="224" cy="${y+11}" r="4" fill="${i%2?'#00a05a':'#5c93ff'}"/><rect x="238" y="${y+8}" width="56" height="6" rx="3" fill="#fff" fill-opacity=".18"/>`}
-$('units').innerHTML=u;
-let w='',d='';[[110,7,.3],[170,11,.1],[225,15,.55]].forEach(([r,n,o],k)=>{for(let i=0;i<n;i++){const a=o+i*2*Math.PI/n,x=260+r*Math.cos(a),y=230+r*Math.sin(a)*.92,c=cols[(i+k)%4];
- if(y<30||y>440||(y<110&&Math.abs(x-260)<100))continue;
- if(i%2==0)w+=`<line class="wire" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="260" y2="230"/>`;
- d+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="13" fill="${c}"/><circle cy="-3" r="4.5" fill="#fff"/><path d="M-7 7a7 6 0 0 1 14 0" fill="#fff"/></g>`}});
-$('wires').innerHTML=w;$('dots').innerHTML=d;
+// architecture drawing: player connections -> gateway -> services -> MySQL
+let g='';for(let r=0;r<10;r++)for(let c=0;c<5;c++){const o=[.95,.55,.8,.35,.7][(r*3+c)%5];g+=`<rect class="dot" x="${20+c*16}" y="${142+r*16}" width="10" height="10" rx="2" opacity="${o}"/>`}
+$('grid').innerHTML=g;
+const SV=[['Login',88],['Player',176],['Map',264],['Chat',352]];
+$('br').setAttribute('d',SV.map(([,y])=>`M200 220C262 220 268 ${y} 330 ${y}`).join(''));
+$('mg').setAttribute('d',SV.map(([,y])=>`M330 ${y}C392 ${y} 408 220 470 220`).join(''));
+$('st').innerHTML=`<circle class="stn" cx="200" cy="220" r="17"/><text x="200" y="266" text-anchor="middle" class="lbl">TCP gateway</text>`+
+ SV.map(([n,y])=>`<circle class="stn" cx="330" cy="${y}" r="13"/><text x="330" y="${y-24}" text-anchor="middle" class="sub">${n}</text>`).join('')+
+ `<circle class="stn" cx="470" cy="220" r="17"/><text x="470" y="266" text-anchor="middle" class="lbl">MySQL</text>`;
 
 let L='en';
 function render(){
@@ -242,6 +239,7 @@ function render(){
   `<article class="card big"><div style="display:flex;flex-direction:column;gap:10px">${yr(p)}<h3>${p.t[L]}</h3><p>${p.d[L]}</p>${chips(p.tags)}${p.links?`<div class="go">${p.links.map(r=>`<a href="${G+r}">${r} →</a>`).join('')}</div>`:''}</div>
    <div class="metro">${p.metro.map(([a,b])=>`<div><b>${a}</b><small>${b[L]}</small></div>`).join('')}</div></article>`:
   `<article class="card">${yr(p)}<h3>${p.t[L]}</h3><p>${p.d[L]}</p>${chips(p.tags)}${p.r?`<div class="go"><a href="${G+p.r}">${t.repo}</a></div>`:''}</article>`).join('');
+ $('also').innerHTML=A.map(([n,r,d])=>`<li>${r?`<a href="${G+r}">${n}</a>`:`<b>${n}</b>`} <span>${d[L]}</span></li>`).join('');
  $('sk').innerHTML=S.map(([h,xs])=>`<div><h3>${h[L]}</h3>${chips(xs)}</div>`).join('');
 }
 function set(l){L=l;try{localStorage.setItem('lang',l)}catch{}render()}
