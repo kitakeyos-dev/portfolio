@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Hoàng Hữu Dũng</title>
+<meta name="claude:search" content="Bilingual English and Vietnamese portfolio of a freelance game server engineer. Shows experience on game servers for thousands of concurrent players, open-source projects such as a microservice game server, TikTok LIVE tools and a J2ME launcher, education, the tech stack and contact links. White page with bold blue bands, an illustration of a server connected to many players, and an EN/VI language switch. Like a developer personal website or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#eef1f6);--mute:light-dark(#545b68,#9aa3b2);--soft:light-dark(#f1f4fb,#161b24);--line:light-dark(#e1e6f0,#252c38);--b:#0a5cff;--bt:light-dark(#0a5cff,#5c93ff);--am:#ffb400;--gr:#00a05a;--rd:#e6261f;--rack:light-dark(#0e1116,#1c2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.6vw,60px)}
+h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:32px}
+h3{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:62ch}
+a{color:var(--bt)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--am);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw)}
+nav .me{font-weight:800;font-size:18px;margin-right:auto;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav .me i{width:14px;height:14px;border-radius:50%;border:4px solid var(--b)}
+nav a.l{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
+nav a.l:hover{color:var(--bt)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:99px;padding:3px}
+.lang button{font:700 14px Figtree,sans-serif;border:0;background:none;color:var(--mute);min-width:44px;min-height:36px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--b);color:#fff}
+
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin-top:24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font:700 16px Figtree,sans-serif;text-decoration:none;border:2px solid var(--b);cursor:pointer}
+.btn.p{background:var(--b);color:#fff}
+.btn.s{background:none;color:var(--bt);border-color:var(--line)}
+.art{width:100%;height:auto;display:block}
+.art .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.art .wire{stroke:var(--b);stroke-width:2;opacity:.35}
+.art .lbl{font:700 15px Figtree,sans-serif;fill:#fff}
+.art .cap{font:500 14px Figtree,sans-serif;fill:var(--mute)}
+
+.facts{background:var(--b);color:#fff}
+.facts .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.facts b{display:block;font-size:clamp(40px,5.4vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.facts span{display:block;margin-top:10px;opacity:.9;max-width:28ch}
+
+.line{position:relative;display:grid;gap:34px;padding-left:44px}
+.line::before{content:"";position:absolute;left:13px;top:10px;bottom:10px;width:6px;border-radius:6px;background:var(--b)}
+.st{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px}
+.st::before{content:"";position:absolute;left:-44px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:6px solid var(--b)}
+.st.now::before{border-color:var(--am)}
+.st time{font-weight:700;color:var(--bt)}
+.st p{color:var(--mute);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:14px;font-weight:500;padding:4px 12px;border-radius:99px;background:var(--soft)}
+
+.soft{background:var(--soft)}
+.edh{margin-top:clamp(48px,6vw,80px)}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.edu p{color:var(--mute);margin:6px 0 0}
+.edu a{font-weight:700;font-size:18px}
+@media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--bg);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--mute);margin:0}
+.yr{font-weight:700;color:var(--bt);font-size:14px}
+.card .chips span{background:var(--soft)}
+.card .go{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700}
+.card .go a{text-decoration:none;padding:8px 0}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.metro{display:flex;align-items:flex-start;padding:8px 0}
+.metro div{flex:1;position:relative;text-align:center;padding-top:34px;font-size:14px;font-weight:500}
+.metro div::before{content:"";position:absolute;top:10px;left:0;right:0;height:6px;background:var(--b)}
+.metro div:first-child::before{left:50%}.metro div:last-child::before{right:50%}
+.metro div::after{content:"";position:absolute;top:2px;left:50%;translate:-50%;width:22px;height:22px;border-radius:50%;background:var(--bg);border:6px solid var(--b)}
+.metro b{display:block;font-size:15px}
+.metro small{display:block;color:var(--mute);font-size:13px}
+
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 48px}
+.stack h3{font-size:18px;margin-bottom:6px}
+.stack .chips span{font-size:15px;padding:6px 14px}
+.stack div:first-child .chips span{background:var(--b);color:#fff}
+
+.contact{background:var(--b);color:#fff}
+.contact h2{margin-bottom:14px}
+.contact p{font-size:18px;opacity:.92}
+.mail{font-size:clamp(24px,4vw,44px);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere;margin:4px 0 0;opacity:1!important}
+.contact .btn{background:#fff;color:var(--b);border-color:#fff}
+.contact .btn.s{background:none;color:#fff;border-color:rgba(255,255,255,.5)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:calc(1240px + 10vw);margin:0 auto}
+
+@media(max-width:860px){.hero .in,.card.big{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.facts .in{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="me" href="#top"><i></i>Hoàng Hữu Dũng</a>
+  <a class="l" href="#experience" data-t="nExp">Experience</a>
+  <a class="l" href="#work" data-t="nWork">Projects</a>
+  <a class="l" href="#stack" data-t="nStack">Stack</a>
+  <a class="l" href="#contact" data-t="nCon">Contact</a>
+  <div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true">EN</button><button id="vi" aria-pressed="false">VI</button></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+  <div>
+    <h1 data-t="h1">Game Server Engineer</h1>
+    <p class="lead" data-t="lead">I'm Dũng, a game server engineer freelancing since 2021. I design and build game servers, from TCP gateways to microservices, for games with thousands of players online. I also make tools for game developers and streamers.</p>
+    <div class="cta"><a class="btn p" href="#contact" data-t="c1">Work with me</a><a class="btn s" href="#work" data-t="c2">See projects</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 520 460" role="img" aria-label="A game server connected to many players" id="art">
+    <circle class="ring" cx="260" cy="230" r="110"/><circle class="ring" cx="260" cy="230" r="170"/><circle class="ring" cx="260" cy="230" r="225"/>
+    <g id="wires"></g><g id="dots"></g>
+    <ellipse cx="260" cy="322" rx="78" ry="10" fill="var(--ink)" opacity=".12"/>
+    <rect x="196" y="140" width="128" height="178" rx="14" fill="var(--rack)"/>
+    <rect x="196" y="140" width="128" height="178" rx="14" fill="none" stroke="#fff" stroke-opacity=".12"/>
+    <g id="units"></g>
+    <rect x="188" y="40" width="144" height="44" rx="22" fill="var(--am)"/>
+    <text x="260" y="68" text-anchor="middle" class="lbl" fill="#0e1116" style="fill:#0e1116" data-t="online">10,000 online</text>
+    <line x1="260" y1="84" x2="260" y2="140" stroke="var(--am)" stroke-width="3" stroke-dasharray="4 5"/>
+  </svg>
+</div></header>
+
+<section class="band facts" aria-label="Summary"><div class="in">
+  <div><b>10k</b><span data-t="f1">players online at the same time on one server project I worked on</span></div>
+  <div><b>2021</b><span data-t="f2">freelancing on game servers since</span></div>
+  <div><b>9</b><span data-t="f3">public repositories on GitHub, from Rust to Android</span></div>
+</div></section>
+
+<section class="band" id="experience"><div class="in">
+  <h2 data-t="nExp">Experience</h2>
+  <div class="line">
+    <div class="st"><time>2026</time><div><h3 data-t="e0h">Game Developer · Game company</h3><p data-t="e0p">Built the client, server, gateway and internal tools for a 2D MMORPG.</p><div class="chips"><span>Client</span><span>Server</span><span>Gateway</span><span data-t="tools">Tools</span></div></div></div>
+    <div class="st now"><time data-t="e1t">2021 – now</time><div><h3 data-t="e1h">Game Server Engineer · Online MMORPG · Freelance</h3><p data-t="e1p">Designed and built the server for an online MMORPG serving 10,000 concurrent players. Helped run the player community.</p><div class="chips"><span>Java</span><span>MySQL</span><span>TCP</span><span>Docker</span><span data-t="cm">Community management</span></div></div></div>
+    <div class="st"><time>2022 – 2026</time><div><h3 data-t="e3h">Own game server projects</h3><p data-t="e3p">Designed a microservice game server for a Unity game, worked in a team remaking a J2ME game, upgraded old Java game servers to modern tooling, and shared open-source game tools on GitHub.</p></div></div>
+  </div>
+  <h2 class="edh" data-t="edH">Education</h2>
+  <div class="edu">
+    <div><b class="yr">2021 – 2025</b><h3 data-t="edDeg">Engineer's degree in Information Technology</h3><p data-t="edMaj">Major in software design</p></div>
+    <div><a href="https://eaut.edu.vn/" data-t="edSch">East Asia University of Technology (EAUT)</a><p>GPA 3.1 / 4</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="work"><div class="in">
+  <h2 data-t="nWork">Projects</h2>
+  <div class="proj" id="proj"></div>
+</div></section>
+
+<section class="band" id="stack"><div class="in">
+  <h2 data-t="stH">What I work with</h2>
+  <div class="stack" id="sk"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+  <h2 data-t="coH">Let's build something together</h2>
+  <p data-t="coP">Email me if you need a game server or have questions about my projects.</p>
+  <p class="mail" id="mail">kitakeyos@gmail.com</p>
+  <div class="cta"><button class="btn" id="copy" data-t="copy">Copy email</button><a class="btn s" href="mailto:kitakeyos@gmail.com" data-t="send">Send email</a><a class="btn s" href="https://github.com/kitakeyos-dev">GitHub</a></div>
+</div></section>
+
+<footer><span>© 2026 Hoàng Hữu Dũng</span><span data-t="foot">Projects come from my public GitHub repositories.</span></footer>
+
+<script>
+{
+const T={
+ en:{nExp:"Experience",nWork:"Projects",nStack:"Stack",nCon:"Contact",
+  h1:"Game Server Engineer",
+  lead:"I'm Dũng, a game server engineer freelancing since 2021. I design and build game servers, from TCP gateways to microservices, for games with thousands of players online. I also make tools for game developers and streamers.",
+  c1:"Work with me",c2:"See projects",online:"10,000 online",
+  f1:"players online at the same time on one server project I worked on",f2:"freelancing on game servers since",f3:"public repositories on GitHub, from Rust to Android",
+  e1t:"2021 – now",e1h:"Game Server Engineer · Online MMORPG · Freelance",e1p:"Designed and built the server for an online MMORPG serving 10,000 concurrent players. Helped run the player community.",e0h:"Game Developer · Game company",e0p:"Built the client, server, gateway and internal tools for a 2D MMORPG.",tools:"Tools",edH:"Education",edDeg:"Engineer's degree in Information Technology",edMaj:"Major in software design",edSch:"East Asia University of Technology (EAUT)",e3h:"Own game server projects",e3p:"Designed a microservice game server for a Unity game, worked in a team remaking a J2ME game, upgraded old Java game servers to modern tooling, and shared open-source game tools on GitHub.",cm:"Community management",
+  
+  stH:"What I work with",coH:"Let's build something together",coP:"Email me if you need a game server or have questions about my projects.",
+  copy:"Copy email",copied:"Copied",copyFail:"Select and copy it by hand",send:"Send email",foot:"Projects come from my public GitHub repositories.",repo:"View repo →"},
+ vi:{nExp:"Kinh nghiệm",nWork:"Dự án",nStack:"Công nghệ",nCon:"Liên hệ",
+  h1:"Kỹ sư server game",
+  lead:"Mình là Dũng, kỹ sư server game, làm freelance từ 2021. Mình thiết kế và xây dựng server game, từ gateway TCP tới microservice, cho các game có hàng ngàn người chơi online. Ngoài ra, mình làm công cụ cho người làm game và người livestream.",
+  c1:"Làm việc cùng mình",c2:"Xem dự án",online:"10.000 online",
+  f1:"người chơi online cùng lúc trên một dự án server mình tham gia",f2:"năm bắt đầu làm freelance mảng server game",f3:"repo công khai trên GitHub, từ Rust tới Android",
+  e1t:"2021 – nay",e1h:"Kỹ sư server game · Game MMORPG online · Freelance",e1p:"Thiết kế và xây dựng server cho một game MMORPG online phục vụ 10.000 người chơi cùng lúc. Tham gia quản trị cộng đồng người chơi.",e0h:"Lập trình viên game · Công ty game",e0p:"Xây dựng client, server, gateway và công cụ nội bộ cho một game MMORPG 2D.",tools:"Công cụ",edH:"Học vấn",edDeg:"Kỹ sư Công nghệ thông tin",edMaj:"Chuyên ngành thiết kế phần mềm",edSch:"Trường Đại học Công nghệ Đông Á (EAUT)",e3h:"Dự án server game cá nhân",e3p:"Thiết kế server game kiến trúc microservice cho một game Unity, làm cùng nhóm để làm lại một game J2ME, nâng cấp các server game Java cũ lên công cụ hiện đại, và chia sẻ các công cụ game mã nguồn mở trên GitHub.",cm:"Quản trị cộng đồng",
+  
+  stH:"Công nghệ mình dùng",coH:"Cùng làm gì đó hay ho nhé",coP:"Gửi email cho mình nếu bạn cần làm server game hoặc muốn hỏi về các dự án.",
+  copy:"Sao chép email",copied:"Đã sao chép",copyFail:"Hãy chọn và sao chép thủ công",send:"Gửi email",foot:"Các dự án lấy từ repo công khai trên GitHub của mình.",repo:"Xem repo →"}
+};
+const G='https://github.com/kitakeyos-dev/';
+const P=[
+ {big:1,t:{en:"Microservice game server",vi:"Server game kiến trúc microservice"},
+  d:{en:"My own server design for a game with a Unity client. A TCP gateway takes player connections, then separate services handle login, player data, maps and chat. They talk over a private length-prefixed RPC protocol, with accounts and game data in MySQL.",
+     vi:"Server do mình tự thiết kế cho một game có client Unity. Gateway TCP nhận kết nối người chơi, sau đó các dịch vụ riêng lo đăng nhập, dữ liệu người chơi, bản đồ và chat. Các dịch vụ nói chuyện với nhau qua giao thức RPC riêng, tài khoản và dữ liệu game nằm trong MySQL."},
+  tags:["Java 17","Netty","MySQL","Docker","Unity"],years:"2022 – 2026",
+  metro:[["Unity client",{en:"players",vi:"người chơi"}],["Gateway",{en:"TCP",vi:"TCP"}],["Services",{en:"login, map, chat",vi:"login, map, chat"}],["MySQL",{en:"data",vi:"dữ liệu"}]]},
+ {big:1,t:{en:"TikTok LIVE toolkit",vi:"Bộ công cụ TikTok LIVE"},
+  d:{en:"Four projects that work together: a Rust library that listens to LIVE events (chat, gifts, likes, battles); TikTokStreamSuite, a JavaFX app with gift leaderboards, live chat, text-to-speech comments and a word filter; TikDesk, Windows widgets with a countdown timer that gifts add or remove time from; and an AI studio for Windows 11 written in C# .NET 9. Paste a widget link into TikTok LIVE Studio or OBS and it runs.",
+     vi:"Bốn dự án đi cùng nhau: thư viện Rust nghe sự kiện LIVE (chat, quà, tim, battle); TikTokStreamSuite, ứng dụng JavaFX có bảng xếp hạng quà, khung chat, đọc bình luận bằng giọng nói và lọc từ cấm; TikDesk, bộ widget Windows có đồng hồ đếm ngược cộng trừ giờ theo quà; và một studio AI cho Windows 11 viết bằng C# .NET 9. Dán link widget vào TikTok LIVE Studio hoặc OBS là chạy."},
+  tags:["Rust","Java","JavaFX","C# .NET","TTS","OBS"],links:["tiktok-live","TikTokStreamSuite","TikDesk"],
+  metro:[["tiktok-live",{en:"events, Rust",vi:"sự kiện, Rust"}],["StreamSuite · TikDesk",{en:"desktop apps",vi:"ứng dụng"}],["OBS · LIVE Studio",{en:"on stream",vi:"lên sóng"}]]},
+ {t:{en:"Legacy game server upgrade",vi:"Nâng cấp server game cũ"},d:{en:"Moved a 2014-era Java game server from Ant, Java 1.5 and CVS to Gradle, Java 11 and git, with a Docker Compose setup that runs the full login chain.",vi:"Chuyển một server game Java từ khoảng 2014 (Ant, Java 1.5, CVS) sang Gradle, Java 11 và git, kèm Docker Compose chạy trọn chuỗi đăng nhập."},tags:["Java 11","Gradle","Docker","MINA","Hibernate"]},
+ {t:{en:"Game remake team",vi:"Nhóm làm lại game J2ME"},d:{en:"Remade a J2ME pet game together with other developers. I made the most commits on the team.",vi:"Cùng các lập trình viên khác làm lại một game nuôi thú J2ME. Mình là người có nhiều commit nhất nhóm."},tags:["Java","Team"],years:"2023 – 2024"},
+ {t:{en:"J2ME game client on desktop",vi:"Client game J2ME chạy trên máy tính"},d:{en:"Rebuilt a J2ME MMORPG client with Gradle and wrote native desktop graphics, sound and input on AWT and Java Sound.",vi:"Dựng lại client MMORPG J2ME bằng Gradle, tự viết phần hình ảnh, âm thanh và điều khiển cho máy tính trên nền AWT và Java Sound."},tags:["Java","Gradle","AWT","J2ME"]},
+ {t:{en:"plugin4j",vi:"plugin4j"},d:{en:"A plugin system for Java apps with hot reload, dependency resolution and extension points.",vi:"Hệ thống plugin cho ứng dụng Java: nạp lại nóng, tự giải quyết phụ thuộc, có extension point."},tags:["Java","Classloader"],r:"plugin4j"},
+ {t:{en:"Game art tools",vi:"Công cụ đồ họa game"},d:{en:"FrameStepper sets up frame-by-frame sprite animation per state and direction; SpriteSheetEditor edits sprite sheets; j2me-cloner makes x2, x3, x4 copies of J2ME apps.",vi:"FrameStepper cấu hình animation sprite theo trạng thái và hướng; SpriteSheetEditor sửa sprite sheet; j2me-cloner nhân bản ứng dụng J2ME x2, x3, x4."},tags:["Java","Desktop"]},
+ {t:{en:"2D map editor",vi:"Trình sửa bản đồ 2D"},d:{en:"A web editor for 2D game maps: drag and drop tiles, place spawn points, export .map or JSON and generate minimaps.",vi:"Trình sửa bản đồ game 2D trên web: kéo thả tile, đặt điểm xuất phát, xuất file .map hoặc JSON, tạo minimap."},tags:["JavaScript","Canvas"],r:"army2mapeditor"},
+ {t:{en:"J2ME MicroEmulator Launcher",vi:"J2ME MicroEmulator Launcher"},d:{en:"Run and manage many J2ME games at once. Each profile keeps its own save data, with bulk cloning, packet capture and input sync across windows.",vi:"Chạy và quản lý nhiều game J2ME cùng lúc. Mỗi profile có dữ liệu lưu riêng, nhân bản hàng loạt, chụp gói tin, đồng bộ thao tác giữa các cửa sổ."},tags:["Java","Swing","Bytecode"],r:"j2me-microemulator-launcher"},
+ {t:{en:"JTDesktop",vi:"JTDesktop"},d:{en:"Converts a J2ME project into a Java Swing app that runs on a computer.",vi:"Chuyển dự án J2ME thành ứng dụng Java Swing chạy trên máy tính."},tags:["Java","Swing","J2ME"],r:"JTDesktop"},
+ {t:{en:"R1 Manager",vi:"R1 Manager"},d:{en:"An Android app that extends the Phicomm R1 smart speaker: voice assistant with wake word, ZingMp3 music, 8 LED music effects and web-based device management.",vi:"Ứng dụng Android mở rộng loa Phicomm R1: trợ lý giọng nói có wake word, phát nhạc ZingMp3, 8 hiệu ứng LED theo nhạc, quản lý thiết bị qua web."},tags:["Android","C","Java","Opus","WebSocket"],r:"r1-manager"},
+ {t:{en:"Online wedding cards",vi:"Thiệp cưới online"},d:{en:"A website for making wedding invitations that also exports an invite video and a photo slideshow to post on TikTok and Facebook Stories.",vi:"Website tạo thiệp cưới, xuất được video mời và slideshow ảnh cưới để đăng TikTok, Story Facebook."},tags:["Node.js","Docker","Video"]}
+];
+const S=[
+ [{en:"Game servers",vi:"Server game"},["Java","Netty","MySQL","TCP","Docker","Microservices"]],
+ [{en:"Languages",vi:"Ngôn ngữ"},["Java","Rust","C#","C","JavaScript"]],
+ [{en:"Desktop",vi:"Desktop"},["JavaFX","Swing","Bytecode","Plugin systems"]],
+ [{en:"Android and devices",vi:"Android và thiết bị"},["Android","ExoPlayer","Opus","WebSocket","Wake word"]]
+];
+const chips=a=>'<div class="chips">'+a.map(x=>`<span>${x}</span>`).join('')+'</div>';
+const $=id=>document.getElementById(id);
+const yr=p=>p.years?`<small class="yr">${p.years}</small>`:'';
+
+// illustration: rack units, players on rings, wires to the rack
+const NS='http://www.w3.org/2000/svg',cols=['#0a5cff','#e6261f','#ffb400','#00a05a'];
+let u='';for(let i=0;i<5;i++){const y=156+i*32;u+=`<rect x="210" y="${y}" width="100" height="22" rx="5" fill="#fff" fill-opacity=".07"/><circle cx="224" cy="${y+11}" r="4" fill="${i%2?'#00a05a':'#5c93ff'}"/><rect x="238" y="${y+8}" width="56" height="6" rx="3" fill="#fff" fill-opacity=".18"/>`}
+$('units').innerHTML=u;
+let w='',d='';[[110,7,.3],[170,11,.1],[225,15,.55]].forEach(([r,n,o],k)=>{for(let i=0;i<n;i++){const a=o+i*2*Math.PI/n,x=260+r*Math.cos(a),y=230+r*Math.sin(a)*.92,c=cols[(i+k)%4];
+ if(y<30||y>440||(y<110&&Math.abs(x-260)<100))continue;
+ if(i%2==0)w+=`<line class="wire" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="260" y2="230"/>`;
+ d+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="13" fill="${c}"/><circle cy="-3" r="4.5" fill="#fff"/><path d="M-7 7a7 6 0 0 1 14 0" fill="#fff"/></g>`}});
+$('wires').innerHTML=w;$('dots').innerHTML=d;
+
+let L='en';
+function render(){
+ document.documentElement.lang=L;
+ const t=T[L];
+ document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t])e.textContent=t[e.dataset.t]});
+ $('en').setAttribute('aria-pressed',L=='en');$('vi').setAttribute('aria-pressed',L=='vi');
+ $('proj').innerHTML=P.map(p=>p.big?
+  `<article class="card big"><div style="display:flex;flex-direction:column;gap:10px">${yr(p)}<h3>${p.t[L]}</h3><p>${p.d[L]}</p>${chips(p.tags)}${p.links?`<div class="go">${p.links.map(r=>`<a href="${G+r}">${r} →</a>`).join('')}</div>`:''}</div>
+   <div class="metro">${p.metro.map(([a,b])=>`<div><b>${a}</b><small>${b[L]}</small></div>`).join('')}</div></article>`:
+  `<article class="card">${yr(p)}<h3>${p.t[L]}</h3><p>${p.d[L]}</p>${chips(p.tags)}${p.r?`<div class="go"><a href="${G+p.r}">${t.repo}</a></div>`:''}</article>`).join('');
+ $('sk').innerHTML=S.map(([h,xs])=>`<div><h3>${h[L]}</h3>${chips(xs)}</div>`).join('');
+}
+function set(l){L=l;try{localStorage.setItem('lang',l)}catch{}render()}
+try{const s=localStorage.getItem('lang');if(s=='vi'||s=='en')L=s}catch{}
+$('en').addEventListener('click',()=>set('en'));
+$('vi').addEventListener('click',()=>set('vi'));
+render();
+
+const b=$('copy');
+b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('mail').textContent);b.textContent=T[L].copied}
+ catch{b.textContent=T[L].copyFail}
+ setTimeout(()=>b.textContent=T[L].copy,2000);
+});
+}
+</script>
+</body>
+</html>
