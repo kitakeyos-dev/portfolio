@@ -225,7 +225,7 @@ const NS='http://www.w3.org/2000/svg',cols=['#0a5cff','#e6261f','#ffb400','#00a0
 let u='';for(let i=0;i<5;i++){const y=156+i*32;u+=`<rect x="210" y="${y}" width="100" height="22" rx="5" fill="#fff" fill-opacity=".07"/><circle cx="224" cy="${y+11}" r="4" fill="${i%2?'#00a05a':'#5c93ff'}"/><rect x="238" y="${y+8}" width="56" height="6" rx="3" fill="#fff" fill-opacity=".18"/>`}
 $('units').innerHTML=u;
 let w='',d='';[[110,7,.3],[170,11,.1],[225,15,.55]].forEach(([r,n,o],k)=>{for(let i=0;i<n;i++){const a=o+i*2*Math.PI/n,x=260+r*Math.cos(a),y=230+r*Math.sin(a)*.92,c=cols[(i+k)%4];
- if(y<30||y>440||(y<110&&Math.abs(x-260)<100))continue;
+ if(y<30||y>440||(y<110&&Math.abs(x-260)<100)||(x>176&&x<344&&y>120&&y<344))continue;
  if(i%2==0)w+=`<line class="wire" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="260" y2="230"/>`;
  d+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="13" fill="${c}"/><circle cy="-3" r="4.5" fill="#fff"/><path d="M-7 7a7 6 0 0 1 14 0" fill="#fff"/></g>`}});
 $('wires').innerHTML=w;$('dots').innerHTML=d;
